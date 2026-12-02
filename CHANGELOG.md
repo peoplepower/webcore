@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog],
 and this project adheres to [Semantic Versioning].
 
 ## [Unreleased]
--
+
+### Fixed
+- Event subscriptions: `subscribeToEvents` rejected every subscription that had a location or organization ID, and sent the subscriptions nested twice in the request body.
 
 ## [3.4.4] - 2026-11-23
 

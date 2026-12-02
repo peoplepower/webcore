@@ -352,7 +352,7 @@ export class LocationEventsApi {
    * @returns {Promise<ApiResponseBase>}
    */
   subscribeToEvents(model: EventSubscriptionsModel): Promise<ApiResponseBase> {
-    return this.dal.post('eventSubscriptions', { subscriptions: model });
+    return this.dal.post('eventSubscriptions', model);
   }
 
   /**

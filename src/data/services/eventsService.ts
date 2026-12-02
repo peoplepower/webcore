@@ -305,7 +305,7 @@ export class EventsService extends BaseService {
     if (!model.subscriptions || model.subscriptions.length === 0) {
       return this.reject('At least one subscription must be provided.');
     }
-    if (!model.subscriptions.some((subscription) => subscription.locationId == null && subscription.organizationId == null)) {
+    if (model.subscriptions.some((subscription) => subscription.locationId == null && subscription.organizationId == null)) {
       return this.reject('Either location ID or organization ID must be provided for each subscription.');
     }
 
