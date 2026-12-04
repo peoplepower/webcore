@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning].
 ## [Unreleased]
 -
 
-## [3.4.4] - 2026-12-02
+## [3.4.4] - 2026-12-04
 
 ### Changed
 - Security update to PNPM v12.23.0
