@@ -26,6 +26,12 @@ export interface EventSubscription {
   organizationId?: number;
 
   /**
+   * Whether to include sub-organizations in the subscription.
+   * Used if organizationId provided. Default is false.
+   */
+  subOrgs?: boolean;
+
+  /**
    * Organization location tags to filter events.
    */
   locationTags?: string[];

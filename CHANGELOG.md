@@ -8,11 +8,11 @@ and this project adheres to [Semantic Versioning].
 ## [Unreleased]
 -
 
-## [3.4.4] - 2026-11-23
+## [3.4.4] - 2026-12-04
 
 ### Changed
-- Security update to PNPM v12.21.0
-- Push notification subscriptions service improvements.
+- Security update to PNPM v12.23.0
+- Event subscriptions service improvements (push notifications).
 
 ## [3.4.3] - 2026-11-05
 

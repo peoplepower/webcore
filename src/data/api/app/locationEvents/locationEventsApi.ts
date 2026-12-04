@@ -336,10 +336,16 @@ export class LocationEventsApi {
    * Get all event subscriptions of the signed in user.
    * See {@link https://sboxall.peoplepowerco.com/cloud/apidocs/cloud.html#tag/Location-Events/operation/Get%20Event%20Subscriptions}
    *
+   * @param [params] Requested parameters.
+   * @param {number} [params.staffId] Used by admins to filter results as called by this staff user.
    * @returns {Promise<GetEventSubscriptionsApiResponse>}
    */
-  getEventSubscriptions(): Promise<GetEventSubscriptionsApiResponse> {
-    return this.dal.get('eventSubscriptions');
+  getEventSubscriptions(params?: {
+    staffId?: number;
+  }): Promise<GetEventSubscriptionsApiResponse> {
+    return this.dal.get('eventSubscriptions', {
+      params: params,
+    });
   }
 
   /**
@@ -348,11 +354,11 @@ export class LocationEventsApi {
    * Organization subscriptions are available for organization admins and staff users, and can be optionally narrowed by location tags.
    * See {@link https://sboxall.peoplepowerco.com/cloud/apidocs/cloud.html#tag/Location-Events/operation/Subscribe%20to%20Events}
    *
-   * @param {EventSubscriptionModel} model One or multiple subscriptions to subscribe for.
+   * @param {EventSubscriptionsModel} model One or multiple subscriptions to subscribe for.
    * @returns {Promise<ApiResponseBase>}
    */
   subscribeToEvents(model: EventSubscriptionsModel): Promise<ApiResponseBase> {
-    return this.dal.post('eventSubscriptions', { subscriptions: model });
+    return this.dal.post('eventSubscriptions', model);
   }
 
   /**

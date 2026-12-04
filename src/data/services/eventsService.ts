@@ -18,7 +18,7 @@ import {
   GetEscalationsApiResponse,
 } from '../api/app/locationEvents/getEscalationsApiResponse';
 import { UpdateEscalationModel } from '../api/app/locationEvents/updateEscalationApiResponse';
-import { EventSubscriptionsModel, GetEventSubscriptionsApiResponse } from '../api/app/locationEvents/getEventSubscriptionsApiResponse';
+import { EventSubscription, EventSubscriptionsModel, GetEventSubscriptionsApiResponse } from '../api/app/locationEvents/getEventSubscriptionsApiResponse';
 import { WsHub } from '../../modules/wsHub/wsHub';
 import { WsSubscription } from '../../modules/wsHub/wsSubscription';
 import { WsSubscriptionType } from '../../modules/wsHub/wsSubscriptionType';
@@ -285,11 +285,12 @@ export class EventsService extends BaseService {
   /**
    * Get all event subscriptions of the signed in user.
    *
+   * @param {number} [staffId] Used by admins to filter results as called by this staff user.
    * @returns {Promise<GetEventSubscriptionsApiResponse>}
    */
-  public getEventSubscriptions(): Promise<GetEventSubscriptionsApiResponse> {
+  public getEventSubscriptions(staffId?: number): Promise<GetEventSubscriptionsApiResponse> {
     return this.authService.ensureAuthenticated().then(() => {
-      return this.locationEventsApi.getEventSubscriptions();
+      return this.locationEventsApi.getEventSubscriptions({ staffId: staffId });
     });
   }
 
@@ -305,7 +306,7 @@ export class EventsService extends BaseService {
     if (!model.subscriptions || model.subscriptions.length === 0) {
       return this.reject('At least one subscription must be provided.');
     }
-    if (!model.subscriptions.some((subscription) => subscription.locationId == null && subscription.organizationId == null)) {
+    if (model.subscriptions.some((subscription: EventSubscription) => subscription.locationId == null && subscription.organizationId == null)) {
       return this.reject('Either location ID or organization ID must be provided for each subscription.');
     }
 
