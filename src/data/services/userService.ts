@@ -44,22 +44,28 @@ export class UserService extends BaseService {
     if (this.currentUserInfo && !force) {
       return Promise.resolve(this.currentUserInfo);
     }
-    this.getCurrentUserInfoPromise = this.authService
+    const request: Promise<UserInformation> = this.authService
       .ensureAuthenticated()
       .then(() => {
         return this.initCurrentUserInfo(force);
       })
       .then(
         (data) => {
-          delete this.getCurrentUserInfoPromise;
+          // The promise might have been replaced already, see `clearCurrentUserInfo()`
+          if (this.getCurrentUserInfoPromise === request) {
+            delete this.getCurrentUserInfoPromise;
+          }
           return data;
         },
         (error) => {
-          delete this.getCurrentUserInfoPromise;
+          if (this.getCurrentUserInfoPromise === request) {
+            delete this.getCurrentUserInfoPromise;
+          }
           return Promise.reject(error);
         },
       );
-    return Promise.resolve(this.getCurrentUserInfoPromise);
+    this.getCurrentUserInfoPromise = request;
+    return request;
   }
 
   /**
@@ -279,18 +285,34 @@ export class UserService extends BaseService {
     if (this.currentUserInfo && !force) {
       return Promise.resolve(this.currentUserInfo);
     }
-    this.initCurrentUserInfoPromise = this.userAccountsApi.getUserInformation().then((userInfo) => {
-      // this.logger.debug('User info loaded', userInfo);
-      this.currentUserInfo = userInfo;
-      delete this.initCurrentUserInfoPromise;
-      this.onCurrentUserInfoUpdated.trigger(this.currentUserInfo);
-      return userInfo;
-    });
-    return Promise.resolve(this.initCurrentUserInfoPromise);
+    const request: Promise<UserInformation> = this.userAccountsApi.getUserInformation().then(
+      (userInfo) => {
+        // this.logger.debug('User info loaded', userInfo);
+        // Ignore the response if the user has logged out while the request was running
+        if (this.initCurrentUserInfoPromise === request) {
+          delete this.initCurrentUserInfoPromise;
+          this.currentUserInfo = userInfo;
+          this.onCurrentUserInfoUpdated.trigger(this.currentUserInfo);
+        }
+        return userInfo;
+      },
+      (error) => {
+        // Do not keep the failed request, otherwise every next call fails with the same error
+        if (this.initCurrentUserInfoPromise === request) {
+          delete this.initCurrentUserInfoPromise;
+        }
+        return Promise.reject(error);
+      },
+    );
+    this.initCurrentUserInfoPromise = request;
+    return request;
   }
 
   private clearCurrentUserInfo(): void {
     delete this.currentUserInfo;
+    // Forget running requests as well, they belong to the user that has just logged out
+    delete this.initCurrentUserInfoPromise;
+    delete this.getCurrentUserInfoPromise;
     // this.logger.debug('User info cleared');
     this.onCurrentUserInfoUpdated.trigger(undefined);
   }

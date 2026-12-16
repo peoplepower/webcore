@@ -1,6 +1,6 @@
 {
   "name": "@peoplepower/webcore",
-  "version": "3.4.4",
+  "version": "3.4.5",
   "description": "Client JS/TS SDK for Care Daily Cloud API",
   "type": "module",
   "keywords": [
@@ -41,6 +41,7 @@
     "prebuild": "rimraf ./dist",
     "build": "vite build && pnpm run build:types",
     "build:types": "tsc --project tsconfig.json",
+    "test": "vitest run",
     "test:build": "vitest run ./tests/build.test.ts",
     "lint": "oxlint"
   },
