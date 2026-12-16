@@ -41,6 +41,7 @@
     "prebuild": "rimraf ./dist",
     "build": "vite build && pnpm run build:types",
     "build:types": "tsc --project tsconfig.json",
+    "test": "vitest run",
     "test:build": "vitest run ./tests/build.test.ts",
     "lint": "oxlint"
   },
