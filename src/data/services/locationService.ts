@@ -22,6 +22,7 @@ import { WsHub } from '../../modules/wsHub/wsHub';
 import { UpdateLocationUserApiResponse, UpdateLocationUserModel } from "../api/app/locations/updateLocationUserApiResponse";
 import { NewLocationModel } from '../api/app/locations/createLocationApiResponse';
 import { LocationModel } from '../api/app/locations/editLocationApiResponse';
+import { GetSubLocationsHistoryApiResponse } from '../api/app/locations/getSubLocationsHistoryApiResponse';
 
 @injectable('LocationService')
 export class LocationService extends BaseService {
@@ -87,6 +88,43 @@ export class LocationService extends BaseService {
     }
 
     return this.authService.ensureAuthenticated().then(() => this.locationsApi.addSubLocation(locationId, subLocationId, startDate));
+  }
+
+  /**
+   * Get Sub-Locations history of the given Location.
+   * Returns parent or child location associations history.
+   * @param {number} locationId Location ID to get associted locations history for.
+   * @param {string|number} startDate History date range start.
+   * @param {string|number} [endDate] Optional history date range end.
+   * @param {boolean} [parents] Optional flag to get history of parent locations instead of child locations.
+   * @returns {Promise<GetSubLocationsHistoryApiResponse>}
+   */
+  public getSubLocationsHistory(locationId: number, startDate: string | number, endDate?: string | number, parents?: boolean): Promise<GetSubLocationsHistoryApiResponse> {
+    if (!locationId || isNaN(locationId) || locationId < 1) {
+      return this.reject(`Location ID is incorrect [${locationId}].`);
+    }
+    if (!startDate) {
+      return this.reject(`Start date is incorrect [${startDate}].`);
+    }
+
+    const params: {
+      startDate: string | number;
+      endDate?: string | number;
+      parents?: boolean;
+      sortCollection?: string;
+      sortBy?: string;
+    } = {
+      startDate: startDate,
+      parents: parents ?? false,
+      sortCollection: 'locations',
+      sortBy: 'startDateMs',
+    };
+
+    if (endDate) {
+      params.endDate = endDate;
+    }
+
+    return this.authService.ensureAuthenticated().then(() => this.locationsApi.getSubLocationsHistory(locationId, params));
   }
 
   /**

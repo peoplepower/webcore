@@ -104,6 +104,8 @@ export class LocationsApi {
    * @param {string|number} [params.endDate] History date range end.
    * @param {boolean} [params.parents] Get history of parent or child locations.
    * @param {number} [params.rowCount] Maximum number of results.
+   * @param {string} [params.sortCollection] Sort collection name.
+   * @param {string} [params.sortBy] Sort by field name.
    * @returns {Promise<GetSubLocationsHistoryApiResponse>}
    */
   getSubLocationsHistory(locationId: number, params: {
@@ -111,6 +113,8 @@ export class LocationsApi {
     endDate?: string | number;
     parents?: boolean;
     rowCount?: number;
+    sortCollection?: string;
+    sortBy?: string;
   }): Promise<GetSubLocationsHistoryApiResponse> {
     return this.dal.get(`location/${encodeURIComponent(locationId.toString())}/subs`, {
       params: params,
