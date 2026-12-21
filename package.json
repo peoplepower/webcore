@@ -1,6 +1,6 @@
 {
   "name": "@peoplepower/webcore",
-  "version": "3.4.5",
+  "version": "3.4.6",
   "description": "Client JS/TS SDK for Care Daily Cloud API",
   "type": "module",
   "keywords": [
@@ -52,7 +52,7 @@
     "rimraf": "6.1.4",
     "tslib": "2.8.1",
     "typescript": "5.9.3",
-    "vite": "8.3.4",
+    "vite": "8.3.8",
     "vitest": "5.0.5"
   },
   "dependencies": {
